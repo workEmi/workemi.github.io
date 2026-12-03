@@ -2,9 +2,6 @@ import { composeLead, contact, validPhone } from "./contact.mjs";
 
 const $ = (selector) => document.querySelector(selector);
 const root = document.documentElement;
-const themeButton = $("#theme");
-const systemTheme = matchMedia("(prefers-color-scheme: dark)");
-const themeKey = "emiliano-theme";
 const nav = $("#navigation");
 const menuButton = $("#menu-toggle");
 const form = $("#lead-form");
@@ -14,25 +11,6 @@ const preview = $("#lead-preview");
 const person = form.elements.namedItem("name");
 const phone = form.elements.namedItem("phone");
 const packageInput = form.elements.namedItem("package");
-
-function updateTheme() {
-  const dark = root.dataset.theme ? root.dataset.theme === "dark" : systemTheme.matches;
-  const label = dark ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
-  themeButton.setAttribute("aria-label", label);
-  themeButton.title = label;
-  themeButton.querySelector("use").setAttribute("href", dark ? "#sun" : "#moon");
-  $('meta[name="theme-color"]').content = dark ? "#101020" : "#f7f6ff";
-}
-
-themeButton.addEventListener("click", () => {
-  const dark = root.dataset.theme ? root.dataset.theme === "dark" : systemTheme.matches;
-  root.dataset.theme = dark ? "light" : "dark";
-  try { localStorage.setItem(themeKey, root.dataset.theme); } catch {}
-  updateTheme();
-});
-systemTheme.addEventListener("change", updateTheme);
-updateTheme();
-themeButton.hidden = false;
 
 function setMenu(open) {
   nav.classList.toggle("is-open", open);

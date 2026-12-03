@@ -6,10 +6,10 @@ Portafolio comercial para Xalapa, Veracruz, en [workemi.github.io](https://worke
 
 ```sh
 python3 -m http.server 8000
-node --test contact.test.mjs
+node --test
 ```
 
-Abre <http://localhost:8000/>. El sitio presupone la raíz del dominio. En el repositorio **workEmi/workemi.github.io**, GitHub Pages debe servir `main` desde la raíz. Las dos demos son sitios de proyectos que se publican por separado. `404.html` lo usa GitHub Pages para rutas desconocidas.
+Abre <http://localhost:8000/>. El sitio presupone la raíz del dominio. En el repositorio **workEmi/workemi.github.io**, GitHub Pages debe servir `main` desde la raíz. Plan Bocado y Roldán se publican por separado; la demo de ropa vive en `/demos/ev/` y no registra compras, pagos ni pujas reales. `404.html` lo usa GitHub Pages para rutas desconocidas.
 
 ## Actualizar contenido
 
@@ -17,7 +17,15 @@ Abre <http://localhost:8000/>. El sitio presupone la raíz del dominio. En el re
 - Revisa que los precios de `index.html`, del catálogo JSON-LD y de `assets/paquetes-web-xalapa.pdf` coincidan. Las respuestas del marcado FAQPage deben duplicar fielmente las visibles. No se publican reseñas ni métricas inventadas.
 - Si se compra un dominio propio, configurar primero el dominio y HTTPS en Pages; después actualizar canonical, URL e imagen de Open Graph/Twitter, referencias JSON-LD, robots y sitemap. Tras publicar, se puede verificar la propiedad y enviar `sitemap.xml` en Search Console. El marcado no garantiza resultados enriquecidos ni posicionamiento.
 - El sitio no envía formularios al servidor. Genera una vista previa en el navegador y abre WhatsApp solo cuando el visitante lo pide. La preferencia de tema se guarda en localStorage.
-- `assets/fastfood.webp` y `assets/roldan.webp` son capturas de las demos enlazadas. E&V se muestra como un proyecto sin enlace público. Manrope se distribuye con su [licencia OFL](assets/manrope-OFL.txt).
+- Las capturas enlazadas de las demos están en `assets/fastfood.webp`, `assets/roldan.webp` y `assets/ev.webp`. Manrope se distribuye con su [licencia OFL](assets/manrope-OFL.txt).
+- Para mostrar tu foto, reemplaza el marcador `assets/emiliano.webp` por un retrato cuadrado en WebP (480 × 480 px recomendado). No necesitas cambiar la ruta.
+- Edita o retira la oferta en el bloque de `index.html` que contiene `id="launch-title"`. Cuando se ocupen los cinco lugares, retira el bloque; el sitio no lleva un contador.
+- Las guías usan HTML estático en `blog/`. Al agregar una guía, pon su URL en `blog/index.html` y en `sitemap.xml`, con su canonical y datos estructurados en su propio HTML.
+
+## Verificación y medición
+
+- **Search Console:** en el `<head>` de `index.html`, reemplaza el comentario de Google Search Console por la etiqueta `<meta name="google-site-verification" content="…">` exacta que te entregue Google para la propiedad de prefijo de URL. No publiques una etiqueta con el valor vacío. Al verificar, envía `sitemap.xml` desde Search Console.
+- **Microsoft Clarity:** deja `clarityProjectId` vacío en `analytics.mjs` hasta tener un proyecto y revisar tus obligaciones de privacidad. El script de terceros se carga solo en el portafolio y después de aceptar la medición. No se envían campos del formulario como eventos: se registran solo `whatsapp_click` y `contact_click`. El formulario se marca para enmascaramiento. El visitante puede retirar el permiso en el pie de página.
 
 ## Decisiones de diseño
 

@@ -1,0 +1,37 @@
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+import test from "node:test";
+
+const load = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
+const structuredData = (html) => Array.from(
+  html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
+  ([, source]) => JSON.parse(source),
+).flatMap((entry) => entry["@graph"] || [entry]);
+
+test("la portada presenta solo la demo E&V existente y no activa servicios sin configurar", () => {
+  const home = load("./index.html");
+  assert.match(home, /href="\/demos\/ev\/"/);
+  assert.match(home, /src="\/assets\/ev\.webp"/);
+  assert.ok(existsSync(new URL("./assets/ev.webp", import.meta.url)));
+  assert.match(load("./demos/ev/index.html"), /SIN COMPRAS REALES/);
+  assert.doesNotMatch(home.replace(/<!--[\s\S]*?-->/g, ""), /name="google-site-verification"/);
+  assert.ok(structuredData(home).some((item) => item["@type"] === "ProfessionalService"));
+});
+
+test("cada guía publicada tiene canonical, ruta estructurada y enlaces de cotización", () => {
+  const index = load("./blog/index.html");
+  const sitemap = load("./sitemap.xml");
+  const links = Array.from(index.matchAll(/href="(\/blog\/[a-z-]+\/)"/g), ([, link]) => link);
+  assert.equal(new Set(links).size, 3);
+  for (const link of links) {
+    const url = "https://workemi.github.io" + link;
+    const html = load("." + link + "index.html");
+    assert.ok(html.includes(`rel="canonical" href="${url}"`));
+    assert.ok(sitemap.includes(`<loc>${url}</loc>`));
+    assert.match(html, /href="\/#paquetes"/);
+    assert.match(html, /href="\/#contacto"/);
+    const data = structuredData(html);
+    assert.equal(data.find((item) => item["@type"] === "BlogPosting").mainEntityOfPage, url);
+    assert.equal(data.find((item) => item["@type"] === "BreadcrumbList").itemListElement.at(-1).item, url);
+  }
+});

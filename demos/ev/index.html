@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda de ropa E&amp;V — Demo del proyecto de Emiliano</title>
+  <meta name="description" content="Explora una versión de muestra de Tienda E&V: catálogo de ropa por tallas, carrito, una subasta y un estudio de diseño. No se realizan compras.">
+  <link rel="canonical" href="https://workemi.github.io/demos/ev/">
+  <link rel="icon" type="image/svg+xml" href="./img/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Tienda E&V — Demo de comercio electrónico">
+  <meta property="og:description" content="Una muestra interactiva de catálogo, carrito, subastas y diseño de prendas.">
+  <meta property="og:url" content="https://workemi.github.io/demos/ev/">
+  <meta property="og:image" content="https://workemi.github.io/assets/ev.webp">
+  <meta property="og:image:alt" content="Captura de la portada de la demo Tienda E&V">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="./ev.css">
+  <script type="module" src="./ev.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="ev-header">
+    <div class="ev-ribbon"><a href="/#portafolio">← Portafolio de Emiliano</a><span>DEMO INTERACTIVA · SIN COMPRAS REALES</span></div>
+    <div class="ev-wrap header-row">
+      <a class="wordmark" href="#inicio">E<span>&amp;</span>V</a>
+      <nav aria-label="Tienda"><a href="#catalogo">Catálogo</a><a href="#subastas">Subastas</a><a href="#estudio">Estudio</a></nav>
+      <div class="ev-actions"><button type="button" class="subtle theme-toggle" data-theme-toggle hidden aria-label="Cambiar tema"><span data-theme-icon aria-hidden="true">☾</span></button><button type="button" class="subtle" id="open-bag" hidden>Bolsa <span id="bag-count">0</span></button></div>
+    </div>
+  </header>
+  <main id="contenido">
+    <section class="ev-wrap ev-hero" id="inicio" aria-labelledby="ev-title">
+      <div>
+        <p class="ev-kicker"><span></span> COLECCIÓN DE MUESTRA / 01</p>
+        <h1 id="ev-title">Prendas para<br>tu propio <em>ritmo.</em></h1>
+        <p>Sudaderas y playeras de líneas sencillas. Explora la colección, elige tu talla o prueba cómo se vería una prenda diseñada por ti.</p>
+        <div class="ev-actions"><a class="ev-button" href="#catalogo">Explorar colección <span aria-hidden="true">↗</span></a><a class="ev-button outline" href="#estudio">Personalizar prenda</a></div>
+      </div>
+      <figure class="ev-hero-art">
+        <span class="hero-index" aria-hidden="true">EV / 001</span>
+        <span class="hero-type" aria-hidden="true">ORIGEN</span>
+        <img src="./img/sudadera-1.svg" width="600" height="640" alt="Ilustración de la sudadera Origen con capucha y cordones" fetchpriority="high">
+        <figcaption><span>01 / COLECCIÓN BASE</span><strong>Sudadera Origen</strong></figcaption>
+      </figure>
+    </section>
+    <div class="ev-trim"><div class="ev-wrap"><span>CATÁLOGO POR TALLAS</span><b aria-hidden="true">◆</b><span>SUBASTA SIMULADA</span><b aria-hidden="true">◆</b><span>DISEÑO EN VIVO</span></div></div>
+    <section class="ev-wrap ev-section" id="catalogo" aria-labelledby="catalog-title">
+      <div class="ev-section-head"><div><p class="ev-kicker"><span></span> 01 / CATÁLOGO</p><h2 id="catalog-title">Piezas de la colección</h2></div><p>Elige una prenda, prueba una talla y agrégala a tu bolsa. Todos los precios de muestra están en MXN.</p></div>
+      <div class="ev-filters" id="filters" role="group" aria-label="Filtrar prendas" hidden>
+        <button type="button" data-category="todas" aria-pressed="true">Todas</button><button type="button" data-category="sudaderas" aria-pressed="false">Sudaderas</button><button type="button" data-category="playeras" aria-pressed="false">Playeras</button>
+      </div>
+      <p class="ev-sr" id="catalog-status" role="status"></p>
+      <div class="ev-products">
+        <article data-item="origen" data-kind="sudaderas" data-price="799">
+          <div class="ev-product-img"><img src="./img/sudadera-1.svg" width="600" height="640" alt="" loading="lazy"><span>BASE</span></div>
+          <div class="ev-product-copy"><h3>Sudadera Origen</h3><p>Algodón de alto gramaje, interior afelpado y corte relajado.</p><strong>$799 MXN</strong><button type="button" class="ev-button outline" data-add hidden>Elegir talla <span aria-hidden="true">↗</span></button></div>
+        </article>
+        <article data-item="horizonte" data-kind="sudaderas" data-price="949">
+          <div class="ev-product-img clay"><img src="./img/sudadera-2.svg" width="600" height="640" alt="" loading="lazy"><span>COTIDIANA</span></div>
+          <div class="ev-product-copy"><h3>Sudadera Horizonte</h3><p>Capucha amplia y bolsillos profundos para los días sin prisa.</p><strong>$949 MXN</strong><button type="button" class="ev-button outline" data-add hidden>Elegir talla <span aria-hidden="true">↗</span></button></div>
+        </article>
+        <article data-item="trazo" data-kind="playeras" data-price="549">
+          <div class="ev-product-img slate"><img src="./img/playera-1.svg" width="600" height="640" alt="" loading="lazy"><span>GRÁFICA</span></div>
+          <div class="ev-product-copy"><h3>Playera Trazo</h3><p>Estampado de la colección, acabado mate y algodón suave.</p><strong>$549 MXN</strong><button type="button" class="ev-button outline" data-add hidden>Elegir talla <span aria-hidden="true">↗</span></button></div>
+        </article>
+        <article data-item="forma" data-kind="playeras" data-price="499">
+          <div class="ev-product-img clay"><img src="./img/playera-2.svg" width="600" height="640" alt="" loading="lazy"><span>EDICIÓN</span></div>
+          <div class="ev-product-copy"><h3>Playera Forma</h3><p>Diseño abstracto, corte recto y cuello reforzado.</p><strong>$499 MXN</strong><button type="button" class="ev-button outline" data-add hidden>Elegir talla <span aria-hidden="true">↗</span></button></div>
+        </article>
+      </div>
+      <noscript><p>Activa JavaScript para probar las tallas, el carrito, las pujas y el estudio.</p></noscript>
+    </section>
+    <section class="ev-section ev-muted" id="subastas" aria-labelledby="bid-title">
+      <div class="ev-wrap ev-feature">
+        <div class="ev-feature-art"><img src="./img/sudadera-3.svg" width="600" height="640" alt="Ilustración de la sudadera Edición Volumen" loading="lazy"><span>EV / EDICIONES</span></div>
+        <div class="ev-feature-copy"><p class="ev-kicker"><span></span> 02 / SUBASTA DE MUESTRA</p><h2 id="bid-title">Edición Volumen</h2><p>Prueba cómo se confirma una puja en la tienda. Aquí solo cambia el precio de ejemplo en tu navegador: no hay rivales, pagos ni adjudicaciones.</p><div class="ev-bid"><span>Puja de muestra</span><output id="bid-price" aria-label="Puja de muestra" aria-live="polite">$850 MXN</output></div><button class="ev-button" id="bid-button" type="button" hidden>Simular puja de $50 más</button></div>
+      </div>
+    </section>
+    <section class="ev-wrap ev-section" id="estudio" aria-labelledby="studio-title">
+      <div class="ev-feature studio">
+        <div class="ev-feature-copy"><p class="ev-kicker"><span></span> 03 / ESTUDIO E&amp;V</p><h2 id="studio-title">Hazla tuya</h2><p>Prueba un color y escribe unas letras para ver el diseño sobre la sudadera. La tienda original incluye un estudio más completo; aquí solo ves una vista previa.</p>
+          <div class="ev-studio-controls" id="studio-controls" hidden><label>Color de la prenda <select id="studio-color"><option value="1">Olivo</option><option value="2">Arena</option><option value="3">Grafito</option></select></label><label>Texto sobre la prenda <input id="studio-text" type="text" maxlength="14" placeholder="Ej. E&V" autocomplete="off"></label></div>
+        </div>
+        <figure class="ev-feature-art studio-art" id="studio-preview" data-color="1"><img id="studio-img" src="./img/sudadera-1.svg" width="600" height="640" alt="Vista previa de la sudadera personalizada" loading="lazy"><figcaption id="studio-print">E&amp;V</figcaption></figure>
+      </div>
+    </section>
+  </main>
+  <footer class="ev-footer"><div class="ev-wrap"><span><strong>E&amp;V</strong> · Versión de muestra. No permite comprar ni pagar.</span><a href="/#portafolio">Volver al portafolio de Emiliano ↗</a></div></footer>
+  <dialog class="ev-dialog" id="size-dialog" aria-labelledby="size-title">
+    <form id="size-form">
+      <div class="ev-dialog-head"><h2 id="size-title">Elige tu talla</h2><button type="button" class="subtle" data-close aria-label="Cerrar tallas">×</button></div>
+      <p id="size-product"></p>
+      <label>Talla de la prenda <select name="size" required><option value="">Selecciona una talla</option><option>CH</option><option>M</option><option>G</option><option>EG</option></select></label>
+      <button type="submit" class="ev-button">Agregar a la bolsa</button>
+    </form>
+  </dialog>
+  <dialog class="ev-dialog ev-drawer" id="bag" aria-labelledby="bag-title">
+    <div class="ev-dialog-head"><h2 id="bag-title">Tu bolsa</h2><button type="button" class="subtle" data-close aria-label="Cerrar bolsa">×</button></div>
+    <div id="bag-lines"></div>
+    <div class="ev-checkout" id="checkout" hidden><p>Total de muestra: <strong id="bag-total"></strong></p><button class="ev-button" id="finish" type="button">Simular compra</button></div>
+    <p id="receipt" role="status"></p>
+  </dialog>
+  <div id="ev-toast" class="ev-toast" role="status"></div>
+</body>
+</html>

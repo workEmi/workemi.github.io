@@ -1,0 +1,25 @@
+.blog-header-actions{display:flex;align-items:center;gap:.75rem}
+.blog-main{padding-block:1.25rem clamp(3rem,8vw,6rem)}
+.crumb ol{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;padding:0;color:var(--muted);font-size:.86rem}
+.crumb li+li::before{content:"/";margin-right:.35rem}
+.crumb a,.blog-copy a,.blog-cta a,.blog-byline a,.blog-grid a{color:var(--accent);text-underline-offset:.19em}
+.blog-intro,.blog-article header{margin-block:clamp(2rem,6vw,4.5rem) 2rem}
+.blog-main h1{font-size:clamp(2.4rem,6vw,4.9rem);letter-spacing:-.06em;max-width:19ch;margin-block:.6rem .85rem;overflow-wrap:anywhere}
+.blog-deck{font-size:clamp(1.08rem,2vw,1.23rem);color:var(--muted);max-width:57ch}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+.blog-grid article,.blog-cta{border:1px solid var(--line);background:var(--panel);padding:clamp(1rem,3vw,1.5rem);border-radius:.85rem}
+.blog-grid h2{font-size:1.55rem;letter-spacing:-.04em;margin-block:.45rem .65rem}
+.blog-grid p:not(.kicker),.blog-grid small,.blog-byline{color:var(--muted)}
+.blog-grid small{display:block;margin-top:.8rem}
+.blog-index-more{margin-top:1.25rem}
+.blog-article{max-width:52rem;margin-inline:auto}
+.blog-byline{margin-top:1rem;font-size:.91rem}
+.blog-copy{max-width:69ch}
+.blog-copy h2,.blog-cta h2{font-size:clamp(1.38rem,3vw,2rem);letter-spacing:-.04em}
+.blog-copy h2{margin:1.7em 0 .45em}
+.blog-copy h3{margin-top:1em}
+.blog-copy p,.blog-copy ul,.blog-copy ol,.blog-copy li+li{margin-top:.65em}
+.blog-copy ul,.blog-copy ol{padding-left:1.4em}
+.blog-copy code{overflow-wrap:anywhere}
+.blog-cta{margin-top:2rem}
+.blog-cta p{margin-top:.5rem}
