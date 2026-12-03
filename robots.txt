@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://workemi.github.io/sitemap.xml
