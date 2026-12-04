@@ -1,7 +1,6 @@
 import { composeLead, contact, validPhone } from "./contact.mjs";
 
 const $ = (selector) => document.querySelector(selector);
-const root = document.documentElement;
 const nav = $("#navigation");
 const menuButton = $("#menu-toggle");
 const form = $("#lead-form");
@@ -37,7 +36,6 @@ document.addEventListener("keydown", (event) => {
   }
 });
 matchMedia("(max-width: 720px)").addEventListener("change", () => setMenu(false));
-root.classList.add("enhanced");
 menuButton.hidden = false;
 
 for (const [key, label] of Object.entries({ email: contact.email, instagram: "Instagram ↗", tiktok: "TikTok ↗" })) {

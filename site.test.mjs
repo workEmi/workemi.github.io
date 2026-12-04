@@ -15,7 +15,10 @@ test("la portada presenta solo la demo E&V existente y no activa servicios sin c
   assert.ok(existsSync(new URL("./assets/ev.webp", import.meta.url)));
   assert.match(load("./demos/ev/index.html"), /SIN COMPRAS REALES/);
   assert.doesNotMatch(home.replace(/<!--[\s\S]*?-->/g, ""), /name="google-site-verification"/);
-  assert.ok(structuredData(home).some((item) => item["@type"] === "ProfessionalService"));
+  const data = structuredData(home);
+  assert.equal(data.find((item) => item["@type"] === "ProfessionalService").name, "WWWow");
+  assert.equal(data.find((item) => item["@type"] === "Person").name, "Emiliano");
+  assert.equal(JSON.parse(load("./site.webmanifest")).short_name, "WWWow");
 });
 
 test("cada guía publicada tiene canonical, ruta estructurada y enlaces de cotización", () => {
@@ -34,4 +37,11 @@ test("cada guía publicada tiene canonical, ruta estructurada y enlaces de cotiz
     assert.equal(data.find((item) => item["@type"] === "BlogPosting").mainEntityOfPage, url);
     assert.equal(data.find((item) => item["@type"] === "BreadcrumbList").itemListElement.at(-1).item, url);
   }
+});
+
+test("el escaparate tiene una captura local de cada demo sin duplicar los nombres accesibles", () => {
+  const showcase = load("./index.html").match(/<div class="hero-scene wrap" aria-hidden="true">([\s\S]+?)<div class="value-band">/)[1];
+  const captures = [...showcase.matchAll(/<img src="(\/assets\/[\w-]+\.webp)"[^>]+alt=""/g)];
+  assert.deepEqual(captures.map((match) => match[1]).sort(), ["/assets/ev.webp", "/assets/fastfood.webp", "/assets/roldan.webp"]);
+  for (const [, capture] of captures) assert.ok(existsSync(new URL("." + capture, import.meta.url)));
 });

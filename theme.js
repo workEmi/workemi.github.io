@@ -13,13 +13,13 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     const buttons = document.querySelectorAll("[data-theme-toggle]");
-    const themeColor = buttons.length ? document.querySelector('meta[name="theme-color"]') : null;
+    const themeColors = document.querySelectorAll('meta[name="theme-color"]');
     function sync() {
       const dark = isDark();
       const label = dark ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
-      if (themeColor) {
+      if (themeColors.length) {
         const color = getComputedStyle(root).getPropertyValue("--bg").trim();
-        if (color) themeColor.content = color;
+        if (color) for (const meta of themeColors) meta.content = color;
       }
       for (const button of buttons) {
         button.setAttribute("aria-label", label);

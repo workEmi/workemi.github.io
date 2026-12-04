@@ -1,4 +1,4 @@
-# Emiliano — Diseñador web de negocios
+# WWWow — Diseño web para negocios, por Emiliano
 
 Portafolio comercial para Xalapa, Veracruz, en [workemi.github.io](https://workemi.github.io/). HTML, CSS y JavaScript estáticos, sin dependencias en producción ni paso de compilación.
 
@@ -12,6 +12,9 @@ node --test
 Abre <http://localhost:8000/>. El sitio presupone la raíz del dominio. En el repositorio **workEmi/workemi.github.io**, GitHub Pages debe servir `main` desde la raíz. Plan Bocado y Roldán se publican por separado; la demo de ropa vive en `/demos/ev/` y no registra compras, pagos ni pujas reales. `404.html` lo usa GitHub Pages para rutas desconocidas.
 
 ## Actualizar contenido
+
+- La marca visible en la navegación está en `brand.js` (prefijo enfatizado, sufijo y monograma). Si cambia, sincroniza los textos HTML de respaldo, el manifest, los metadatos, los iconos y la ficha de paquetes. Mantén el nombre personal en la biografía, el contacto y las firmas de los artículos.
+- El escaparate usa CSS Scroll-driven Animations y View Transitions para las páginas compatibles. Sin esas API se conserva el diseño estático; con «Reducir movimiento» tampoco se fija ni anima el escaparate.
 
 - Correo, Instagram y TikTok están en `contact.mjs`. Un valor vacío oculta su enlace. Si cambias el correo o Instagram, actualiza también los datos públicos en JSON-LD. Si cambias el número, actualiza igualmente los vínculos directos de WhatsApp en `index.html`, el PDF y los datos estructurados.
 - Revisa que los precios de `index.html`, del catálogo JSON-LD y de `assets/paquetes-web-xalapa.pdf` coincidan. Las respuestas del marcado FAQPage deben duplicar fielmente las visibles. No se publican reseñas ni métricas inventadas.
