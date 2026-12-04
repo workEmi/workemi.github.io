@@ -17,6 +17,8 @@ if (/^[a-z0-9]+$/i.test(clarityProjectId)) {
       (window.clarity.q ||= []).push(args);
     };
     window.clarity("consentv2", signal(true));
+    const ref = new URLSearchParams(location.search).get("ref");
+    if (/^[a-f\d-]{36}$/i.test(ref || "")) window.clarity("set", "prospect_ref", ref);
     const script = document.createElement("script");
     script.async = true;
     script.src = `https://www.clarity.ms/tag/${clarityProjectId}`;
@@ -32,9 +34,9 @@ if (/^[a-z0-9]+$/i.test(clarityProjectId)) {
 
   const preferences = document.createElement("button");
   preferences.type = "button";
-  preferences.className = "button secondary small";
+  preferences.className = "button secondary small wwow-measurement";
   preferences.textContent = "Preferencias de medición";
-  document.querySelector("footer .wrap")?.append(preferences);
+  (document.querySelector("footer .wrap, footer .ev-wrap") || document.querySelector("footer"))?.append(preferences);
   preferences.addEventListener("click", () => {
     panel.hidden = false;
     panel.querySelector("button").focus();

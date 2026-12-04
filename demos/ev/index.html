@@ -17,13 +17,14 @@
   <script src="/theme.js"></script>
   <link rel="stylesheet" href="./ev.css">
   <script type="module" src="./ev.js"></script>
+  <script type="module">if (new URLSearchParams(location.search).has("negocio")) import("/demo-personalized.js");</script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="ev-header">
     <div class="ev-ribbon"><a href="/#portafolio">← Portafolio de WWWow</a><span>DEMO INTERACTIVA · SIN COMPRAS REALES</span></div>
     <div class="ev-wrap header-row">
-      <a class="wordmark" href="#inicio">E<span>&amp;</span>V</a>
+      <a class="wordmark" href="#inicio" data-demo-business>E<span>&amp;</span>V</a>
       <nav aria-label="Tienda"><a href="#catalogo">Catálogo</a><a href="#subastas">Subastas</a><a href="#estudio">Estudio</a></nav>
       <div class="ev-actions"><button type="button" class="subtle theme-toggle" data-theme-toggle hidden aria-label="Cambiar tema"><span data-theme-icon aria-hidden="true">☾</span></button><button type="button" class="subtle" id="open-bag" hidden>Bolsa <span id="bag-count">0</span></button></div>
     </div>
@@ -85,7 +86,7 @@
       </div>
     </section>
   </main>
-  <footer class="ev-footer"><div class="ev-wrap"><span><strong>E&amp;V</strong> · Versión de muestra. No permite comprar ni pagar.</span><a href="/#portafolio">Volver al portafolio de WWWow ↗</a></div></footer>
+  <footer class="ev-footer"><div class="ev-wrap"><span><strong data-demo-business>E&amp;V</strong> · Versión de muestra. No permite comprar ni pagar.</span><a href="/#portafolio">Volver al portafolio de WWWow ↗</a></div></footer>
   <dialog class="ev-dialog" id="size-dialog" aria-labelledby="size-title">
     <form id="size-form">
       <div class="ev-dialog-head"><h2 id="size-title">Elige tu talla</h2><button type="button" class="subtle" data-close aria-label="Cerrar tallas">×</button></div>

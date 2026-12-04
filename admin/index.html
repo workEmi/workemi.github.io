@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Prospección local | WWWow</title>
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="./vendor/leaflet.css">
+  <link rel="stylesheet" href="./panel.css">
+  <script defer src="./vendor/leaflet.js"></script>
+  <script defer src="./vendor/qrcode.js"></script>
+  <script type="module" src="./panel.js"></script>
+</head>
+<body>
+  <header class="site-header"><div class="wrap header-row">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">W<b>.</b></span><span><strong data-brand-prefix>WWW</strong><span data-brand-suffix>ow</span></span></a>
+    <div class="header-actions"><button type="button" class="button secondary small" data-theme-toggle hidden><span data-theme-icon aria-hidden="true">☾</span></button><button type="button" class="button secondary small" id="lock" hidden>Cerrar sesión</button></div>
+  </div></header>
+  <main class="wrap admin">
+    <p class="kicker">WWWow / DESARROLLO COMERCIAL</p>
+    <h1>Prospección local.</h1>
+    <p>Explora negocios, comprueba su presencia web y prepara un contacto personal. Nada se envía automáticamente.</p>
+    <form id="gate" class="box stack">
+      <h2 id="gate-title">Acceso local</h2>
+      <p class="hint">Esta barrera protege de accesos casuales, no es autenticación del servidor. Los datos del panel no salen de tu navegador, salvo consultas a los proveedores y acciones que tú abras.</p>
+      <label>Contraseña <input name="password" type="password" minlength="12" required autocomplete="current-password"></label>
+      <button class="button" type="submit">Continuar</button>
+      <p id="gate-error" role="status"></p>
+    </form>
+    <div id="workspace" class="stack" hidden>
+      <section class="box stack" aria-labelledby="search-title">
+        <h2 id="search-title">Buscar negocios</h2>
+        <form id="search" class="fields">
+          <label>Giro <select name="sector"></select></label>
+          <label>Zona <select name="zone"></select></label>
+          <label>Fuente <select name="source"><option value="osm">OpenStreetMap · sin clave</option><option value="google">Google Maps · Places API</option><option value="both">Ambas fuentes</option></select></label>
+          <label id="term-field" hidden>Búsqueda en Google <input name="term" maxlength="80" placeholder="Ej. taquerías"></label>
+          <button class="button" type="submit">Buscar</button>
+        </form>
+        <details><summary>Configurar Google Places</summary>
+          <form id="key-form" class="fields"><label>Clave API <input name="key" type="password" autocomplete="off" spellcheck="false"></label><button class="button secondary" type="submit">Guardar clave local</button><button class="button secondary" type="button" id="clear-key">Olvidar clave</button></form>
+          <p class="hint">Usa una clave restringida a Places API (New) y a los orígenes autorizados; nunca uses una clave de servidor aquí. Cada página adicional de Google cuenta como otra solicitud facturable.</p>
+        </details>
+        <p id="result-message" class="hint" role="status">«Sin web registrada» no confirma que el negocio no tenga sitio. Verifica el nombre y la zona antes de contactar.</p>
+        <label class="check"><input id="show-web" type="checkbox"> Mostrar también dominios y enlaces no verificables</label>
+        <p class="hint" id="osm-credit" hidden>Datos de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© colaboradores de OpenStreetMap</a>.</p>
+        <div id="results" class="cards"></div>
+        <button type="button" class="button secondary" id="more" hidden>Más resultados de Google</button>
+      </section>
+      <section class="box stack" aria-labelledby="list-title">
+        <h2 id="list-title">Seguimiento</h2>
+        <div id="stats" class="stats"></div>
+        <label class="check"><input type="checkbox" id="due-only"> Hoy toca seguir</label>
+        <div id="pipeline" class="cards"></div>
+        <details><summary>Agregar prospecto verificado por mi cuenta</summary>
+          <form id="manual" class="fields">
+            <label>Negocio <input name="name" maxlength="120" required></label>
+            <label>Giro <select name="sector"></select></label>
+            <label>Teléfono público <input name="phone" type="tel" maxlength="32"></label>
+            <label>Correo público <input name="email" type="email" maxlength="120"></label>
+            <label>Sitio o enlace <input name="website" maxlength="260"></label>
+            <label>Dirección <input name="address" maxlength="180"></label>
+            <button type="submit" class="button secondary">Guardar prospecto</button>
+          </form>
+        </details>
+      </section>
+      <section class="box stack" aria-labelledby="route-title">
+        <h2 id="route-title">Ruta de visitas</h2>
+        <p class="hint">Parte del prospecto apto de mayor prioridad y sugiere las próximas paradas por cercanía, no por tráfico. Solo usa coordenadas de OpenStreetMap.</p>
+        <button class="button secondary" id="map-button" type="button">Mostrar ruta</button>
+        <div id="map" aria-label="Mapa de visitas sugeridas" hidden></div>
+        <ol id="stops"></ol>
+      </section>
+      <section class="box stack" aria-labelledby="tool-title">
+        <h2 id="tool-title">Herramientas de venta y respaldo</h2>
+        <details><summary>Editar plantillas A/B</summary>
+          <form id="templates" class="stack">
+            <div class="fields"><label>Giro <select name="sector"></select></label><label>Variante <select name="variant"><option>A</option><option>B</option></select></label></div>
+            <label>Mensaje <textarea name="body" rows="5" maxlength="1500" required></textarea></label>
+            <p class="hint">Variables: {negocio}, {demo}, {rating}, {opiniones}, {resenas}. Se añade siempre la opción de no recibir más mensajes.</p>
+            <button class="button secondary" type="submit">Guardar plantilla</button>
+          </form>
+        </details>
+        <details><summary>Respuestas rápidas a objeciones</summary><div id="objections" class="stack"></div></details>
+        <div class="actions"><button type="button" class="button secondary" id="json">Exportar JSON</button><button type="button" class="button secondary" id="csv">Exportar CSV</button><label>Importar respaldo <input id="import" type="file" accept=".json,.csv,application/json,text/csv"></label></div>
+        <p class="hint" id="storage-message" role="status">Guarda un respaldo privado. No contiene la clave API ni resultados de Google.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap admin-footer"><a href="./privacidad.html">Privacidad y condiciones del panel</a></footer>
+  <dialog id="compose" class="box"><form method="dialog"><button class="button secondary small" aria-label="Cerrar">Cerrar ×</button></form><div id="compose-content" class="stack"></div></dialog>
+  <dialog id="flyer" class="box"><form method="dialog"><button class="button secondary small" aria-label="Cerrar">Cerrar ×</button></form><article id="flyer-content"></article><button type="button" class="button" id="print">Imprimir volante</button></dialog>
+</body>
+</html>

@@ -1,0 +1,38 @@
+.admin{padding-block:3rem 4rem;display:grid;gap:1rem}
+.admin-footer{padding-bottom:1.75rem}
+.admin h1{font-size:clamp(2.5rem,8vw,5rem);letter-spacing:-.065em;line-height:1}
+.admin h2,.admin h3{line-height:1.15;overflow-wrap:anywhere}
+.admin h2{font-size:clamp(1.45rem,4vw,2rem)}
+.admin .box,.box:is(dialog){background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:clamp(.9rem,3vw,1.5rem);min-width:0}
+.stack,.card,.stat{display:grid;gap:.7rem;align-content:start;justify-items:start;width:100%}
+.stack[hidden],#map[hidden]{display:none}
+.fields,.cards,.stats{display:grid;gap:.75rem;width:100%;align-items:end;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+.cards,.stats{align-items:stretch}
+.card,.stat{padding:.85rem;border:1px solid var(--line);border-radius:.7rem;background:var(--tint);overflow-wrap:anywhere}
+.stat strong{font-size:1.25rem}
+.admin label,dialog label{display:grid;gap:.3rem;min-width:0}
+.admin .check{display:flex;align-items:flex-start;gap:.45rem}
+.admin :is(input,select,textarea),dialog :is(input,select,textarea){font:inherit;padding:.45rem .55rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.35rem;max-width:100%}
+.admin label:not(.check) :is(input,select,textarea),dialog textarea{width:100%}
+.admin .check input{width:auto;margin-top:.35rem}
+.admin #gate{max-width:35rem}
+.admin details{width:100%}
+.admin details[open]>summary{margin-bottom:.6rem}
+.admin summary{cursor:pointer;font-weight:700}
+.hint{color:var(--muted);font-size:.88rem}
+.badge{font-size:.78rem;font-weight:750;color:var(--accent)}
+.admin a:not(.button),dialog a:not(.button){text-decoration:underline;text-underline-offset:.15em}
+.google-credit{box-sizing:content-box;width:85px;height:auto;padding:6px;background:#fff;border-radius:.25rem}
+#map{height:clamp(17rem,44vw,27rem);width:100%;background:var(--tint)}
+#stops{padding-inline-start:1.6rem}
+.pin{width:1.45rem!important;height:1.45rem!important;border-radius:50%;border:2px solid #fff;background:#0066cc;color:white;text-align:center;line-height:1.15rem;font-weight:bold}
+.box:is(dialog){margin:auto;color:var(--ink);width:min(calc(100% - 1rem),40rem);max-height:90vh;overflow:auto}
+.box:is(dialog)::backdrop{background:#0009}
+.box:is(dialog) form[method=dialog]{margin-bottom:.7rem}
+#flyer-content{background:white;color:#1d1d1f;text-align:center;padding:1.6rem;border-radius:.6rem;overflow-wrap:anywhere;margin-bottom:.7rem}
+#flyer-content svg{max-width:100%;height:auto;display:block;margin:.7rem auto}
+@media print{
+  body:has(#flyer[open]) :is(body>header,body>main,body>footer,#compose,#flyer button){display:none!important}
+  #flyer[open]{position:static;max-height:none;width:100%;border:0;overflow:visible}
+  #flyer::backdrop{display:none}
+}
