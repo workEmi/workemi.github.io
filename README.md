@@ -27,7 +27,7 @@ Abre <http://localhost:8000/>. El sitio presupone la raíz del dominio. En el re
 
 ## Verificación y medición
 
-- **Search Console:** en el `<head>` de `index.html`, reemplaza el comentario de Google Search Console por la etiqueta `<meta name="google-site-verification" content="…">` exacta que te entregue Google para la propiedad de prefijo de URL. No publiques una etiqueta con el valor vacío. Al verificar, envía `sitemap.xml` desde Search Console.
+- **Search Console:** la etiqueta de verificación de la propiedad de prefijo de URL está en el `<head>` de `index.html`. En Search Console, pulsa **Verificar** con la cuenta propietaria y luego envía `sitemap.xml`. Conserva la etiqueta para mantener la verificación.
 - **Microsoft Clarity:** `clarityProjectId` en `analytics.mjs` identifica el proyecto activo; déjalo vacío para desactivar la medición. El script de terceros se carga solo en el portafolio y después de aceptar la medición. No se envían campos del formulario como eventos: se registran solo `whatsapp_click` y `contact_click`. El formulario se marca para enmascaramiento. El visitante puede retirar el permiso en el pie de página.
 
 ## Decisiones de diseño

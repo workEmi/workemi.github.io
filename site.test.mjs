@@ -10,13 +10,14 @@ const structuredData = (html) => Array.from(
   ([, source]) => JSON.parse(source),
 ).flatMap((entry) => entry["@graph"] || [entry]);
 
-test("la portada presenta solo la demo E&V existente y no activa servicios sin configurar", () => {
+test("la portada presenta la demo E&V existente y la verificación de Google en el head", () => {
   const home = load("./index.html");
   assert.match(home, /href="\/demos\/ev\/"/);
   assert.match(home, /src="\/assets\/ev\.webp"/);
   assert.ok(existsSync(new URL("./assets/ev.webp", import.meta.url)));
   assert.match(load("./demos/ev/index.html"), /SIN COMPRAS REALES/);
-  assert.doesNotMatch(home.replace(/<!--[\s\S]*?-->/g, ""), /name="google-site-verification"/);
+  const head = home.match(/<head>([\s\S]*?)<\/head>/)[1].replace(/<!--[\s\S]*?-->/g, "");
+  assert.match(head, /<meta name="google-site-verification" content="ixcV58gArpQiXXyenNNRSqndMUz1NAaSJN83z26-QKI"\s*\/>/);
   const data = structuredData(home);
   assert.equal(data.find((item) => item["@type"] === "ProfessionalService").name, "WWWow");
   assert.equal(data.find((item) => item["@type"] === "Person").name, "Emiliano");
