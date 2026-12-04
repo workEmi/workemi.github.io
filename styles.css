@@ -153,6 +153,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 .footer-row{display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding-right:3.2rem}
 .footer p{font-size:.88rem;margin-top:.55rem}
 .footer-links{display:flex;gap:.65rem 1rem;flex-wrap:wrap}
+.footer-access{align-self:center;color:var(--muted);font-size:.88rem;text-underline-offset:.2em}
 .floating{position:fixed;z-index:3;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));display:grid;place-items:center;width:52px;aspect-ratio:1;border-radius:50%;background:#a6f0cc;color:#153a30;border:1px solid #19634e;box-shadow:var(--shadow);font-size:1.45rem}
 .floating:hover{background:#91e7bb}
 .floating.is-redundant:not(:focus){display:none}

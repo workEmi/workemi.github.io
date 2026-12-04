@@ -55,3 +55,13 @@ test("el escaparate tiene una captura local de cada demo sin duplicar los nombre
   assert.deepEqual(captures.map((match) => match[1]).sort(), ["/assets/ev.webp", "/assets/fastfood.webp", "/assets/roldan.webp"]);
   for (const [, capture] of captures) assert.ok(existsSync(new URL("." + capture, import.meta.url)));
 });
+
+test("el pie de portada y blog enlaza al panel sin incorporarlo al índice", () => {
+  for (const path of ["./index.html", "./blog/index.html"]) {
+    const footer = load(path).match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)[1];
+    assert.match(footer, /<a[^>]*href="\/admin\/" rel="nofollow">Acceso al panel<\/a>/);
+  }
+  assert.match(load("./admin/index.html"), /<meta name="robots" content="noindex,nofollow">/);
+  assert.match(load("./robots.txt"), /^Disallow: \/admin\/$/m);
+  assert.doesNotMatch(load("./sitemap.xml"), /<loc>[^<]*\/admin\//);
+});

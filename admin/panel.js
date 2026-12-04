@@ -198,7 +198,8 @@ function renderResults() {
     }, true));
     if (isGoogle && !saved && eligible(lead)) {
       lead.ref ||= crypto.randomUUID();
-      card.append(button("Preparar mensaje temporal", () => compose(lead, 0, true)));
+      card.append(button("Preparar mensaje temporal", () => compose(lead, 0, true)),
+        button("Volante con QR", () => flyer(lead, initialVariant(lead))));
       card.append(el("p", "Resultados de Google no se guardan ni se exportan.", "hint"));
     }
     wrap.append(card);
@@ -286,12 +287,16 @@ function renderPipeline() {
 }
 $("#due-only").addEventListener("change", renderPipeline);
 
+function initialVariant(lead) {
+  return lead.history?.[0]?.variant || (lead.ref.charCodeAt(0) % 2 ? "A" : "B");
+}
+
 function compose(lead, step, temporary = false) {
   const content = $("#compose-content");
   const dlg = $("#compose");
   const variant = el("select");
   variant.replaceChildren(option("A", "A"), option("B", "B"));
-  variant.value = lead.history?.[0]?.variant || (lead.ref.charCodeAt(0) % 2 ? "A" : "B");
+  variant.value = initialVariant(lead);
   const variantLabel = el("label", "Variante");
   variantLabel.append(variant);
   const draft = el("textarea");
@@ -324,7 +329,7 @@ function compose(lead, step, temporary = false) {
   draft.addEventListener("input", refresh);
   okay.addEventListener("change", refresh);
   content.replaceChildren(el("h2", `Mensaje para ${lead.name}`), el("p", "Revisa la vista previa. Abrir WhatsApp o correo no envía ni registra el mensaje.", "hint"), variantLabel, draftLabel);
-  if (temporary) content.append(verifyLabel);
+  if (temporary) content.append(verifyLabel, button("Volante con QR", () => flyer(lead, variant.value)));
   content.append(actions, status);
   if (!temporary) content.append(button("Registrar envío manual", () => {
     if (blocked(lead) || lead.history.some((entry) => entry.step === step)) return;
@@ -340,9 +345,9 @@ async function copy(value, status) {
   try { await navigator.clipboard.writeText(value); status.textContent = "Copiado."; }
   catch { status.textContent = "El navegador denegó la copia. Selecciona el texto y cópialo manualmente."; }
 }
-function flyer(lead) {
+function flyer(lead, variant = lead.history?.[0]?.variant || "A") {
   const panel = $("#flyer-content");
-  const url = demoLink(lead, lead.history?.[0]?.variant || "A");
+  const url = demoLink(lead, variant);
   const qr = window.qrcode(0, "M");
   qr.addData(url);
   qr.make();
@@ -354,6 +359,7 @@ function flyer(lead) {
     el("p", "workemi.github.io · WhatsApp: 228 215 9353"));
   $("#flyer").showModal();
 }
+$("#flyer").addEventListener("close", () => $("#flyer-content").replaceChildren());
 $("#print").addEventListener("click", () => window.print());
 
 $("#map-button").addEventListener("click", () => {
