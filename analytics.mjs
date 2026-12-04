@@ -1,1 +1,1 @@
-export const clarityProjectId = "";
+export const clarityProjectId = "znjq9r6il6";

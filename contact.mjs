@@ -1,6 +1,6 @@
 export const contact = {
   whatsapp: "522282159353",
-  email: "egmfred2@gmail.com",
+  email: "egm.work.xy@gmail.com",
   instagram: "https://www.instagram.com/_l.o.v.e.m.i_/",
   tiktok: "",
 };

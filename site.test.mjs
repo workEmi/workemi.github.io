@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import test from "node:test";
+import { clarityProjectId } from "./analytics.mjs";
+import { contact } from "./contact.mjs";
 
 const load = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const structuredData = (html) => Array.from(
@@ -37,6 +39,13 @@ test("cada guía publicada tiene canonical, ruta estructurada y enlaces de cotiz
     assert.equal(data.find((item) => item["@type"] === "BlogPosting").mainEntityOfPage, url);
     assert.equal(data.find((item) => item["@type"] === "BreadcrumbList").itemListElement.at(-1).item, url);
   }
+});
+
+test("el correo de contacto coincide con los datos estructurados y Clarity está configurado", () => {
+  const service = structuredData(load("./index.html")).find((item) => item["@type"] === "ProfessionalService");
+  assert.equal(service.email, contact.email);
+  assert.equal(contact.email, "egm.work.xy@gmail.com");
+  assert.equal(clarityProjectId, "znjq9r6il6");
 });
 
 test("el escaparate tiene una captura local de cada demo sin duplicar los nombres accesibles", () => {

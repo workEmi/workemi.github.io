@@ -28,7 +28,7 @@ Abre <http://localhost:8000/>. El sitio presupone la raíz del dominio. En el re
 ## Verificación y medición
 
 - **Search Console:** en el `<head>` de `index.html`, reemplaza el comentario de Google Search Console por la etiqueta `<meta name="google-site-verification" content="…">` exacta que te entregue Google para la propiedad de prefijo de URL. No publiques una etiqueta con el valor vacío. Al verificar, envía `sitemap.xml` desde Search Console.
-- **Microsoft Clarity:** deja `clarityProjectId` vacío en `analytics.mjs` hasta tener un proyecto y revisar tus obligaciones de privacidad. El script de terceros se carga solo en el portafolio y después de aceptar la medición. No se envían campos del formulario como eventos: se registran solo `whatsapp_click` y `contact_click`. El formulario se marca para enmascaramiento. El visitante puede retirar el permiso en el pie de página.
+- **Microsoft Clarity:** `clarityProjectId` en `analytics.mjs` identifica el proyecto activo; déjalo vacío para desactivar la medición. El script de terceros se carga solo en el portafolio y después de aceptar la medición. No se envían campos del formulario como eventos: se registran solo `whatsapp_click` y `contact_click`. El formulario se marca para enmascaramiento. El visitante puede retirar el permiso en el pie de página.
 
 ## Decisiones de diseño
 
